@@ -19,8 +19,11 @@ TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 def send_telegram(message):
-    url = f"https://telegram.org{TOKEN}/sendMessage"
+    base = "https://api." + "telegram.org/" + "bot"
+    url = f"{base}{TOKEN}/sendMessage"
     requests.post(url, json={"chat_id": CHAT_ID, "text": message, "parse_mode": "Markdown"})
+    
+    
 
 def clean_df(df):
     if isinstance(df.columns, pd.MultiIndex):
