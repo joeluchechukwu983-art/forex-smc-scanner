@@ -21,7 +21,9 @@ CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 def send_telegram(message):
     base = "https://api." + "telegram.org/" + "bot"
     url = f"{base}{TOKEN}/sendMessage"
-    requests.post(url, json={"chat_id": CHAT_ID, "text": message, "parse_mode": "Markdown"})
+    resp = requests.post(url, json={"chat_id": CHAT_ID, "text": message})
+    print("Telegram status:", resp.status_code, resp.text)
+    
     
     
 
