@@ -168,7 +168,8 @@ def analyze_pair(pair):
 
 def main():
     now_utc = datetime.now(timezone.utc)
-    is_summary_time = (now_utc.hour == 19 and now_utc.minute < 15)
+    is_summary_time = True
+
 
     bull_watchlist = []
     bear_watchlist = []
